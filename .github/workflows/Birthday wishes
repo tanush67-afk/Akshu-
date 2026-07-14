@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ✨</title>
+    <style>
+        :root {
+            --primary-pink: #ff7597;
+            --soft-pink: #ffb3c6;
+            --cream: #fff0f3;
+            --gold: #ffb703;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background Animation */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10%;
+            background-color: var(--primary-pink);
+            display: inline-block;
+            height: 20px;
+            width: 20px;
+            transform: rotate(-45deg);
+            opacity: 0.6;
+            animation: floatUp 8s infinite linear;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            background-color: var(--primary-pink);
+            border-radius: 50%;
+            height: 20px;
+            position: absolute;
+            width: 20px;
+        }
+
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { left: 10px; top: 0; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.5); opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) rotate(-45deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #c9184a;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+
+        /* The Interactive Birthday Card */
+        .card {
+            width: 320px;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-radius: 15px;
+        }
+
+        .card.open .card-inner {
+            transform: rotateY(-180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card-front {
+            background: white;
+            border: 5px solid var(--soft-pink);
+        }
+
+        .card-front img {
+            width: 80%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-front p {
+            font-size: 1.2rem;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        .card-back {
+            background: var(--cream);
+            transform: rotateY(180deg);
+            border: 5px solid var(--primary-pink);
+            justify-content: space-around;
+        }
+
+        .wish-text {
+            color: #800f2f;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* The Interactive Cake */
+        .cake-container {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cake {
+            width: 120px;
+            height: 60px;
+            background: #f1c0e8;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            box-shadow: inset 0 -10px 0 #e4c1f9;
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: #ffcfd2;
+        }
+
+        .candle {
+            width: 8px;
+            height: 35px;
+            background: linear-gradient(to right, #cfbaf0, #a3c4f3);
+            position: absolute;
+            top: -35px;
+            left: 56px;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .flame {
+            width: 12px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -22px;
+            left: -2px;
+            box-shadow: 0 0 10px var(--gold);
+            animation: flicker 0.6s infinite alternate;
+            cursor: pointer;
+        }
+
+        .flame.blown-out {
+            display: none;
+        }
+
+        .instruction {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #a30026;
+            font-weight: bold;
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1) rotate(3deg); }
+        }
+
+        /* Confetti Canvas */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+    <canvas id="confetti"></canvas>
+
+    <div class="container">
+        <h1>Happy Birthday, Gorgeous! 🎂✨</h1>
+        
+        <!-- Interactive Card -->
+        <div class="card" onclick="toggleCard(this)">
+            <div class="card-inner">
+                <!-- Front of Card -->
+                <div class="card-front">
+                    <!-- Placeholder cute image, replace URL with your own if needed -->
+                    <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=500&auto=format&fit=crop&q=60" alt="Gift Box">
+                    <p>Tap to Open Your Card ❤️</p>
+                </div>
+                <!-- Back of Card -->
+                <div class="card-back">
+                    <h3>To Someone Special,</h3>
+                    <p class="wish-text">
+                        "May your day be as bright, beautiful, and absolutely amazing as you are. Wishing you a year full of laughter, endless love, and magic!"
+                    </p>
+                    <p style="color: var(--primary-pink); font-weight: bold;">xoxo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Cake Area -->
+        <div class="cake-container">
+            <div class="cake">
+                <div class="candle">
+                    <div class="flame" id="flame" onclick="blowCandle(event)"></div>
+                </div>
+            </div>
+            <p class="instruction" id="cakeInstruction">✨ Tap the flame to blow out the candle & make a wish! ✨</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Generate Floating Background Hearts
+        const heartsBg = document.getElementById('heartsBg');
+        const heartCount = 25;
+
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            heart.style.animationDuration = `${5 + Math.random() * 5}s`;
+            
+            // Random sizes
+            const size = 15 + Math.random() * 15;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            
+            heartsBg.appendChild(heart);
+        }
+
+        // 2. Card Interaction
+        function toggleCard(card) {
+            card.classList.toggle('open');
+        }
+
+        // 3. Blow Out Candle & Trigger Confetti
+        let candleBlown = false;
+        function blowCandle(event) {
+            event.stopPropagation(); // Prevents clicking other elements accidentally
+            if(candleBlown) return;
+
+            const flame = document.getElementById('flame');
+            const instruction = document.getElementById('cakeInstruction');
+            
+            flame.classList.add('blown-out');
+            instruction.innerHTML = "🎉 Your wish has been sent to the stars! 🎉";
+            instruction.style.color = "#c9184a";
+            candleBlown = true;
+
+            startConfetti();
+        }
+
+        // 4. Simple Canvas Confetti Engine
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let pieces = [];
+        let numberOfPieces = 150;
+        let lastUpdateTime = Date.now();
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createPiece(x, y) {
+            const colors = ['#ff7597', '#ffb3c6', '#ffb703', '#91decb', '#c1121f'];
+            return {
+                x: x,
+                y: y,
+                size: Math.random() * 8 + 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speedX: Math.random() * 6 - 3,
+                speedY: Math.random() * -10 - 5,
+                gravity: 0.25,
+                rotation: Math.random() * 360,
+                rotationSpeed: Math.random() * 10 - 5
+            };
+        }
+
+        function startConfetti() {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Spawn confetti from the bottom center (where the cake roughly is)
+            const startX = window.innerWidth / 2;
+            const startY = window.innerHeight * 0.75;
+
+            for (let i = 0; i < numberOfPieces; i++) {
+                pieces.push(createPiece(startX, startY));
+            }
+
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            pieces.forEach((p, index) => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.speedY += p.gravity;
+                p.rotation += p.rotationSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                // Remove piece if it goes off screen
+                if (p.y > canvas.height) {
+                    pieces.splice(index, 1);
+                }
+            });
+
+            if (pieces.length > 0) {
+                requestAnimationFrame(animateConfetti);
+            }
+        }
+    </script>
+</body>
+</html>
